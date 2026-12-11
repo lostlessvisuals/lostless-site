@@ -10,6 +10,8 @@
   const videoLoadedFlag = 'videoLoaded';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const preferMp4 = window.matchMedia('(pointer: coarse)').matches;
+  const viewer = document.querySelector('#gallery-viewer');
+  const hasViewer = typeof viewer?.showModal === 'function';
   const videoStates = new Map();
   const previewVideos = new WeakMap();
   const revealOnNextPaint = (node) => {
@@ -150,6 +152,7 @@
   // Read current geometry again at readiness/promise boundaries: observer entries
   // can become stale while a request is pending or masonry columns settle.
   const isVisible = (video) => {
+    if (viewer?.open && !viewer.contains(video)) return false;
     const rect = video.getBoundingClientRect();
     return video.isConnected && !document.hidden && rect.width > 0 && rect.height > 0 &&
       rect.bottom > 0 && rect.top < window.innerHeight &&
@@ -161,7 +164,7 @@
     (!prefersReducedMotion || state.intent === 'play');
 
   const updatePlaybackAction = (video, state) => {
-    if (state.nativeControls) return;
+    if (state.nativeControls || state.galleryArtwork) return;
     // The artwork is its own playback and recovery target.
     const needsAction = state.togglePlayback || (video.paused && !state.pending &&
       (state.failed || state.blocked || prefersReducedMotion));
@@ -253,13 +256,14 @@
 
     const togglePlayback = video.hasAttribute('data-playback-toggle');
     const autoplayVideo = video.hasAttribute('data-autoplay-video');
-    if (!autoplayVideo && !togglePlayback && !video.closest('.gallery-item')) return;
+    const tile = video.closest('.gallery-item');
+    if (!autoplayVideo && !togglePlayback && !tile) return;
     const nativeControls = autoplayVideo && video.hasAttribute('controls');
     const parent = video.parentElement;
     const revealVisual = !prefersReducedMotion && parent?.hasAttribute('data-video-reveal');
     const state = { label: video.getAttribute('aria-label') || 'portfolio video',
       intent: 'auto', blocked: false, failed: false, togglePlayback,
-      nativeControls, internalPause: false,
+      nativeControls, galleryArtwork: hasViewer && !!tile, internalPause: false,
       surface: null, motionFallback: null, startButton: null,
       pending: null, generation: 0, loadingStarted: false, sourceErrorTimer: null,
       failedSources: new Set() };
@@ -372,7 +376,7 @@
       video.after(button);
       state.startButton = button;
     }
-    if (!nativeControls) {
+    if (!nativeControls && !state.galleryArtwork) {
       video.addEventListener('click', activateVideo);
       video.addEventListener('keydown', (event) => {
         if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -459,7 +463,81 @@
     }
   };
 
+  const setupGalleryViewer = () => {
+    const stage = viewer.querySelector('.gallery-viewer-stage');
+    let openedItem = null;
+
+    const movePlayer = (video, destination, before = null) => {
+      const state = videoStates.get(video);
+      const player = state.surface || video;
+      // Keep the decoder and playhead alive on browsers with state-preserving DOM moves.
+      if (destination.moveBefore) destination.moveBefore(player, before);
+      else destination.insertBefore(player, before);
+      // Reparenting can abort an in-flight play() in older engines. The new location
+      // gets its own attempt; a late rejection from the old location must not block it.
+      if (state.pending !== null) {
+        state.pending = null;
+        state.generation += 1;
+      }
+    };
+
+    main.querySelectorAll('.gallery-item').forEach(tile => {
+      const media = tile.querySelector('video, img');
+      const videoState = videoStates.get(media);
+      const label = videoState?.label || media.alt;
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'gallery-open';
+      open.setAttribute('aria-label', `Enlarge ${label.replace(/^Portfolio video: /, '').replaceAll('-', ' ')}`);
+      open.setAttribute('aria-haspopup', 'dialog');
+      open.setAttribute('aria-controls', viewer.id);
+      tile.appendChild(open);
+
+      open.addEventListener('click', () => {
+        if (openedItem) return;
+        openedItem = { tile, open, video: videoState ? media : null, x: window.scrollX, y: window.scrollY };
+        if (videoState) {
+          // Keep the masonry column stable while its existing player is in the dialog.
+          const { width, height } = tile.getBoundingClientRect();
+          tile.style.aspectRatio = `${width} / ${height}`;
+          movePlayer(media, stage);
+          loadVideoPoster(media);
+          videoState.blocked = false;
+          if (videoState.failed && !prefersReducedMotion) {
+            videoState.failed = false;
+            videoState.failedSources.clear();
+            media.load();
+          }
+        } else {
+          const fullImage = new Image();
+          fullImage.alt = media.alt;
+          fullImage.src = media.src;
+          stage.appendChild(fullImage);
+        }
+        viewer.showModal();
+        videoStates.forEach((_, video) => syncVideo(video));
+        if (window.plausible) window.plausible('Gallery Media Click', { props: { item: label } });
+      });
+    });
+
+    viewer.addEventListener('close', () => {
+      if (!openedItem) return;
+      const { tile, open, video, x, y } = openedItem;
+      if (video) {
+        // Autoplay denial may have wrapped the player in a poster surface while expanded.
+        movePlayer(video, tile, open);
+        tile.style.removeProperty('aspect-ratio');
+      }
+      stage.replaceChildren();
+      openedItem = null;
+      open.focus({ preventScroll: true });
+      window.scrollTo({ left: x, top: y, behavior: 'instant' });
+      videoStates.forEach((_, item) => syncVideo(item));
+    });
+  };
+
   registerMedia(main);
+  if (hasViewer) setupGalleryViewer();
 
   const mutationObserver = new MutationObserver((mutations) => {
     mutations.forEach((mutation) => {

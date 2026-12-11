@@ -249,7 +249,12 @@ nav a.active {
 }
 
 .about-email {
-  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  font-size: 1.1rem;
+  overflow-wrap: anywhere;
 }
 
 .about-contact-note {
@@ -1448,8 +1453,8 @@ video[data-playback-toggle][role="button"] {
   z-index: 1;
 }
 
-:is(.homepage .gallery-item video, video[data-playback-toggle], video[data-autoplay-video])::-webkit-media-controls-start-playback-button,
-:is(.homepage .gallery-item video, video[data-playback-toggle], video[data-autoplay-video])::-webkit-media-controls-overlay-play-button {
+:is(.homepage .gallery-item video, .gallery-viewer video, video[data-playback-toggle], video[data-autoplay-video])::-webkit-media-controls-start-playback-button,
+:is(.homepage .gallery-item video, .gallery-viewer video, video[data-playback-toggle], video[data-autoplay-video])::-webkit-media-controls-overlay-play-button {
   display: none !important;
   -webkit-appearance: none;
 }
@@ -1492,6 +1497,78 @@ video[data-playback-toggle][role="button"] {
 .homepage :is(.gallery-item, .home-intro-visual) video[role="button"]:focus-visible {
   outline: 2px solid #ff3366;
   outline-offset: -2px;
+}
+
+/* Gallery artwork expands without replacing its inline video player. */
+.gallery-open {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.gallery-open:focus-visible,
+.gallery-close:focus-visible {
+  outline: 2px solid #ff3366;
+  outline-offset: -3px;
+}
+
+html:has(.gallery-viewer[open]) {
+  overflow: hidden;
+}
+
+.gallery-viewer {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: #fff;
+}
+
+.gallery-viewer::backdrop {
+  background: #000;
+}
+
+.gallery-viewer-stage,
+.gallery-viewer-stage .video-preview-surface,
+.gallery-viewer-stage :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.gallery-viewer-stage :is(img, video) {
+  object-fit: contain;
+}
+
+.gallery-close {
+  position: absolute;
+  z-index: 2;
+  top: max(0.5rem, env(safe-area-inset-top));
+  right: max(0.5rem, env(safe-area-inset-right));
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid #777;
+  border-radius: 2rem;
+  background: #111;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 /* Lazy-loaded media fade-in */
@@ -1678,5 +1755,33 @@ html.js body.homepage .lazy-fade.is-loaded {
 
   .gallery-header h2 {
     font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 375px) {
+  nav {
+    gap: 0;
+    padding-inline: 0.25rem;
+  }
+
+  nav ul {
+    gap: 0;
+    justify-content: space-evenly;
+  }
+
+  nav a {
+    min-width: 44px;
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 319px) {
+  nav ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  nav li a {
+    display: flex;
   }
 }
