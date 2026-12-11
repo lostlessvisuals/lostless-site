@@ -34,7 +34,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/css/styles.css?v=20261211-gallery" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261211-contact" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
@@ -78,9 +78,11 @@
 
       <div class="about-contact-block">
         <p class="about-contact-label">contact</p>
-        <a class="contact-primary about-primary about-email" href="mailto:lostless.visuals@gmail.com">
-          lostless.visuals@gmail.com
-        </a>
+        <div class="about-email-row">
+          <input id="contact-email" type="text" value="lostless.visuals@gmail.com" aria-label="Email address" size="26" readonly>
+          <button type="button" id="copy-email" hidden>Copy email</button>
+          <span id="email-copy-status" role="status"></span>
+        </div>
       </div>
 
       <div class="contact-links about-contact-links" aria-label="about links">
@@ -100,5 +102,22 @@
     </section>
   </main>
 
+  <script>
+    const email = document.getElementById('contact-email');
+    const copyButton = document.getElementById('copy-email');
+    const copyStatus = document.getElementById('email-copy-status');
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email.value);
+        copyStatus.textContent = 'Email copied.';
+      } catch {
+        email.focus();
+        email.select();
+        copyStatus.textContent = 'Email selected. Use your device’s Copy command.';
+      }
+    });
+    copyButton.hidden = false;
+  </script>
 </body>
 </html>
