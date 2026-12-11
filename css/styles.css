@@ -244,17 +244,47 @@ nav a.active {
   color: #8d8d8d;
 }
 
-.about-primary {
-  width: fit-content;
+.about-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
 }
 
-.about-email {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+#contact-email {
+  box-sizing: border-box;
   max-width: 100%;
-  font-size: 1.1rem;
-  overflow-wrap: anywhere;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: text;
+}
+
+#copy-email {
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid #666;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.about-email-row :focus-visible {
+  outline: 2px solid #ff3366;
+  outline-offset: 3px;
+}
+
+#email-copy-status {
+  color: #ccc;
+  font-size: 0.9rem;
 }
 
 .about-contact-note {
