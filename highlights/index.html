@@ -29,36 +29,8 @@
     "description": "AI visuals and live performance work by lostless."
   }
   </script>
-  <script>
-    (() => {
-      if (!('IntersectionObserver' in window) || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-
-      // Capture even cached players that finish before the page is parsed.
-      const ready = event => {
-        if (event.target.tagName === 'IFRAME') event.target.classList.add('player-ready');
-      };
-      document.addEventListener('load', ready, true);
-      document.addEventListener('error', ready, true);
-
-      const cards = new IntersectionObserver(entries => {
-        for (const { target, isIntersecting } of entries) {
-          if (!isIntersecting) continue;
-          cards.unobserve(target);
-          target.classList.add('in-view');
-          const player = target.querySelector('iframe:not(.player-ready)');
-          // A blocked embed may never send a load event.
-          if (player) setTimeout(() => player.classList.add('player-ready'), 6000);
-        }
-      }, { rootMargin: '0px 0px 60px' });
-
-      // Start as soon as parsing ends, before deferred analytics can delay it.
-      document.addEventListener('readystatechange', () => {
-        document.querySelectorAll('.highlight-card').forEach(card => cards.observe(card));
-      }, { once: true });
-      document.documentElement.classList.add('fade-highlights');
-    })();
-  </script>
-  <link rel="stylesheet" href="/css/styles.css?v=20261212-highlight-width" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261212-media" />
+  <script src="/assets/js/media-reveal.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
@@ -92,7 +64,7 @@
     </section>
 
     <section class="highlights-grid" aria-label="Selected visual work">
-      <article class="highlight-card highlight-card-featured" id="ai-reel">
+      <article class="highlight-card" id="ai-reel" data-reveal>
         <div class="highlight-card-copy">
           <p class="highlight-card-kicker">ai reel</p>
           <h2>AI reel</h2>
@@ -106,7 +78,7 @@
         </div>
       </article>
 
-      <article class="highlight-card" id="live-performance">
+      <article class="highlight-card" id="live-performance" data-reveal>
         <div class="highlight-card-copy">
           <p class="highlight-card-kicker">live visuals</p>
           <h2>live performance showcase</h2>
@@ -118,10 +90,8 @@
           <noscript><a href="https://www.youtube.com/watch?v=8xX1yvvVVNE" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></noscript>
         </div>
       </article>
-    </section>
 
-    <section class="highlights-grid" id="earlier-work" aria-label="Earlier work" style="margin-top: 1.25rem">
-      <article class="highlight-card">
+      <article class="highlight-card" id="earlier-work" data-reveal>
         <div class="highlight-card-copy">
           <p class="highlight-card-kicker">featured project</p>
           <h2>wizard of oz at sphere</h2>
@@ -134,7 +104,7 @@
         </div>
       </article>
 
-      <article class="highlight-card">
+      <article class="highlight-card" data-reveal>
         <div class="highlight-card-copy">
           <p class="highlight-card-kicker">film</p>
           <h2>emergence</h2>
@@ -146,10 +116,8 @@
           <noscript><a href="https://www.youtube.com/watch?v=kRWGWl6brkA" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></noscript>
         </div>
       </article>
-    </section>
 
-    <section class="highlights-grid" aria-label="Google Cloud Next project" style="margin-top: 1.25rem">
-      <article class="highlight-card highlight-card-featured" id="cloud-next-26">
+      <article class="highlight-card" id="cloud-next-26" data-reveal>
         <div class="highlight-card-copy">
           <p class="highlight-card-kicker">featured project</p>
           <h2>google cloud next ’26 opener</h2>

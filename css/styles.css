@@ -481,7 +481,7 @@ nav a:focus-visible {
 .highlights-grid {
   max-width: 1200px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: 1.25rem;
   padding: 0;
   margin: 0 auto;
@@ -493,28 +493,54 @@ nav a:focus-visible {
   background: #050505;
 }
 
-/* Reveal each card once. Lazy YouTube frames can finish independently. */
+/* Use a single flow so Live Visuals and Sphere share the middle row on tablets. */
+#ai-reel {
+  grid-column: 1 / -1;
+}
+
+/* Three 20rem cards, two gaps and the page padding fit at this width.
+   Six tracks preserve the wide 2:1 first row and equal halves below it. */
+@media (min-width: 66.5rem) {
+  .highlights-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .highlight-card {
+    grid-column: span 3;
+  }
+
+  #ai-reel { grid-column: span 4; }
+  #live-performance { grid-column: span 2; }
+  #cloud-next-26 { grid-column: 1 / -1; }
+}
+
+/* Cards arrive once. Previews that load later fade in independently. */
 @media (prefers-reduced-motion: no-preference) {
-  .fade-highlights .highlight-card {
+  .fade-media [data-reveal] {
     transition: opacity 650ms ease-out, transform 650ms ease-out;
   }
 
-  .fade-highlights .highlight-card:not(.in-view):not(:focus-within) {
+  .fade-media [data-reveal]:not(.in-view):not(:focus-within) {
     opacity: 0;
     transform: translateY(0.5rem);
+    pointer-events: none;
   }
 
-  .fade-highlights .video-link iframe {
-    transition: opacity 750ms ease-in-out 160ms;
+  .fade-media [data-reveal] :where(img, video[poster], iframe) {
+    transition: opacity 750ms ease-in-out;
   }
 
-  .fade-highlights .video-link:not(:focus-within) iframe:not(.player-ready) {
+  .fade-media [data-reveal] iframe {
+    transition-delay: 160ms;
+  }
+
+  .fade-media [data-reveal] :where(img, video[poster], iframe):not(.media-ready):not(:focus) {
     opacity: 0;
     pointer-events: none;
   }
 
-  .fade-highlights .highlight-card:focus-within,
-  .fade-highlights .video-link:focus-within iframe {
+  .fade-media [data-reveal]:focus-within,
+  .fade-media [data-reveal] :where(video, iframe):focus {
     transition: none;
   }
 }
@@ -562,10 +588,6 @@ nav a:focus-visible {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.018));
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
   text-align: left;
-}
-
-.highlight-card-featured {
-  grid-column: span 2;
 }
 
 .highlight-card-copy {
@@ -774,13 +796,10 @@ nav a:focus-visible {
   line-height: 1.65;
 }
 
-.overhead-step figure a {
-  display: block;
-}
-
-.overhead-step figure a:focus-visible {
-  outline: 2px solid #f2f2f2;
-  outline-offset: -4px;
+.overhead-step figure img,
+.overhead-article figure img {
+  pointer-events: none;
+  user-select: none;
 }
 
 .overhead-portrait {
@@ -1719,10 +1738,6 @@ html.js body.homepage .lazy-fade.is-loaded {
   .article-index-media--boring-nodes img {
     transform: scale(1.15);
     object-position: 30% center;
-  }
-
-  .highlight-card-featured {
-    grid-column: span 1;
   }
 
   .about-shell {
