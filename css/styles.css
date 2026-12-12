@@ -1,3 +1,8 @@
+:root {
+  --accent-rgb: 255, 44, 44;
+  --accent: rgb(var(--accent-rgb));
+  --accent-hover: #ff5757;
+}
 
 body {
   margin: 0;
@@ -52,7 +57,7 @@ nav a {
 
 nav a:hover,
 nav a.active {
-  color: #ff3366;
+  color: var(--accent);
 }
 
 /* Centered content for secondary pages */
@@ -65,7 +70,7 @@ nav a.active {
 
 .centered-section h2 {
   font-size: 2rem;
-  color: #ff3366;
+  color: var(--accent);
   margin-bottom: 1rem;
 }
 
@@ -112,7 +117,7 @@ nav a.active {
 
 .contact-primary:hover,
 .contact-primary:focus-visible {
-  color: #ff3366;
+  color: var(--accent);
   transform: translateY(-1px);
 }
 
@@ -174,7 +179,7 @@ nav a.active {
   display: inline-flex;
   align-items: center;
   margin-top: 1.35rem;
-  color: #ff3366;
+  color: var(--accent);
   text-decoration: none;
   font-weight: 600;
   transition: color 180ms ease, transform 180ms ease;
@@ -182,7 +187,7 @@ nav a.active {
 
 .about-link:hover,
 .about-link:focus-visible {
-  color: #ff6b93;
+  color: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -227,64 +232,6 @@ nav a.active {
 .about-proof {
   margin: 1.15rem 0 0;
   color: #d8d8d8;
-}
-
-.about-contact-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  margin-top: 1.35rem;
-}
-
-.about-contact-label {
-  margin: 0;
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #8d8d8d;
-}
-
-.about-email-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.75rem;
-}
-
-#contact-email {
-  box-sizing: border-box;
-  max-width: 100%;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.5;
-  cursor: text;
-}
-
-#copy-email {
-  min-height: 44px;
-  padding: 0 0.85rem;
-  border: 1px solid #666;
-  border-radius: 0.5rem;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.about-email-row :focus-visible {
-  outline: 2px solid #ff3366;
-  outline-offset: 3px;
-}
-
-#email-copy-status {
-  color: #ccc;
-  font-size: 0.9rem;
 }
 
 .about-contact-note {
@@ -335,23 +282,63 @@ nav a.active {
   line-height: 1.3;
 }
 
-.contact-card:hover,
-.contact-card:focus-visible {
+a.contact-card:hover,
+a.contact-card:focus-visible {
   transform: translateY(-1px);
-  border-color: rgba(255, 51, 102, 0.55);
-  background: rgba(255, 51, 102, 0.1);
-  color: #ff3366;
+  border-color: rgba(var(--accent-rgb), 0.55);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent);
 }
 
+#copy-email:focus-visible,
 .contact-card:focus-visible,
 .contact-primary:focus-visible,
 nav a:focus-visible {
-  outline: 2px solid #ff3366;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 .about-contact-links {
-  margin-top: 1rem;
+  margin-top: 1.35rem;
+}
+
+.email-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+#contact-email {
+  grid-column: 1;
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+#copy-email {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 44px;
+  height: 44px;
+  margin: -0.5rem -0.5rem -0.5rem 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #ccc;
+  cursor: pointer;
+}
+
+#copy-email svg {
+  display: block;
+  margin: auto;
+}
+
+#copy-email:hover,
+#copy-email:focus-visible {
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
 }
 
 .page-link-grid {
@@ -393,8 +380,8 @@ nav a:focus-visible {
 .page-link-card:hover,
 .page-link-card:focus-visible {
   transform: translateY(-1px);
-  border-color: rgba(255, 51, 102, 0.55);
-  background: rgba(255, 51, 102, 0.1);
+  border-color: rgba(var(--accent-rgb), 0.55);
+  background: rgba(var(--accent-rgb), 0.1);
 }
 
 /* scatter effect letters */
@@ -411,7 +398,7 @@ nav a:focus-visible {
   aspect-ratio: 16/9;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.2);
 }
 
 .video-link iframe {
@@ -439,7 +426,7 @@ nav a:focus-visible {
   height: 100%;
   color: inherit;
   text-decoration: none;
-  background: radial-gradient(circle at top, rgba(255, 51, 102, 0.16), rgba(0, 0, 0, 0.9));
+  background: radial-gradient(circle at top, rgba(var(--accent-rgb), 0.16), rgba(0, 0, 0, 0.9));
 }
 
 .video-poster::after {
@@ -477,8 +464,8 @@ nav a:focus-visible {
 .video-poster:hover .video-poster-badge,
 .video-poster:focus-visible .video-poster-badge {
   transform: translateY(-1px);
-  background: rgba(255, 51, 102, 0.18);
-  border-color: rgba(255, 51, 102, 0.45);
+  background: rgba(var(--accent-rgb), 0.18);
+  border-color: rgba(var(--accent-rgb), 0.45);
 }
 
 /* Layout container for the first two highlight videos */
@@ -503,6 +490,33 @@ nav a:focus-visible {
 .highlights-grid .video-link {
   margin: 0;
   max-width: 100%;
+  background: #050505;
+}
+
+/* Reveal each card once. Lazy YouTube frames can finish independently. */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-highlights .highlight-card {
+    transition: opacity 650ms ease-out, transform 650ms ease-out;
+  }
+
+  .fade-highlights .highlight-card:not(.in-view):not(:focus-within) {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  .fade-highlights .video-link iframe {
+    transition: opacity 750ms ease-in-out 160ms;
+  }
+
+  .fade-highlights .video-link:not(:focus-within) iframe:not(.player-ready) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fade-highlights .highlight-card:focus-within,
+  .fade-highlights .video-link:focus-within iframe {
+    transition: none;
+  }
 }
 
 .highlights-shell {
@@ -568,7 +582,7 @@ nav a:focus-visible {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  color: #ff3366;
+  color: var(--accent);
   text-decoration: none;
   font-weight: 600;
   transition: color 180ms ease, transform 180ms ease;
@@ -576,7 +590,7 @@ nav a:focus-visible {
 
 .highlight-card-link:hover,
 .highlight-card-link:focus-visible {
-  color: #ff6b93;
+  color: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -677,7 +691,7 @@ nav a:focus-visible {
 
 .article-index-title-link:hover,
 .article-index-title-link:focus-visible {
-  color: #ff3366;
+  color: var(--accent);
 }
 
 .pipeline-page-shell {
@@ -736,61 +750,6 @@ nav a:focus-visible {
 .overhead-performance p {
   max-width: 72ch;
   margin: 1rem 0 0;
-}
-
-.performance-player {
-  position: relative;
-}
-
-#watch-performance {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
-}
-
-#watch-performance span {
-  display: inline-flex;
-  box-sizing: border-box;
-  max-width: calc(100% - 1rem);
-  align-items: center;
-  justify-content: center;
-  gap: 0.5em;
-  min-height: 3rem;
-  padding: 0 1.15em;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 2rem;
-  background: rgba(0, 0, 0, 0.86);
-  font-size: clamp(0.85rem, 3.6vw, 1.05rem);
-  font-weight: 600;
-}
-
-#watch-performance span::before {
-  content: "";
-  border-block: 0.42em solid transparent;
-  border-left: 0.7em solid #ff3366;
-}
-
-#watch-performance small {
-  color: #ddd;
-  font-weight: 400;
-}
-
-#watch-performance:hover span,
-#watch-performance:focus-visible span {
-  border-color: #ff3366;
-  background: #000;
-}
-
-#watch-performance:focus-visible span {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
 }
 
 .overhead-step {
@@ -934,7 +893,7 @@ video[data-playback-toggle][role="button"] {
 .overhead-article blockquote {
   margin: 0;
   padding: 0.8rem 1rem;
-  border-left: 2px solid #ff3366;
+  border-left: 2px solid var(--accent);
 }
 
 @media (max-width: 700px) {
@@ -995,7 +954,7 @@ video[data-playback-toggle][role="button"] {
 .pipeline-nav-links a {
   display: inline-flex;
   align-items: center;
-  color: #ff3366;
+  color: var(--accent);
   text-decoration: none;
   font-weight: 600;
   transition: color 180ms ease, transform 180ms ease;
@@ -1003,7 +962,7 @@ video[data-playback-toggle][role="button"] {
 
 .pipeline-nav-links a:hover,
 .pipeline-nav-links a:focus-visible {
-  color: #ff6b93;
+  color: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -1510,13 +1469,13 @@ video[data-playback-toggle][role="button"] {
 }
 
 .articles-callout a {
-  color: #ff3366;
+  color: var(--accent);
   text-decoration: none;
 }
 
 .articles-callout a:hover,
 .articles-callout a:focus-visible {
-  color: #ff6b93;
+  color: var(--accent-hover);
 }
 
 /* Masonry Grid */
@@ -1561,18 +1520,11 @@ video[data-playback-toggle][role="button"] {
   display: block;
 }
 
-.homepage .gallery-item {
-  position: relative;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .homepage .gallery-item {
-    transition: transform 240ms ease-out;
-  }
-
-  .homepage .gallery-item:hover {
-    transform: scale(1.02);
-  }
+.homepage .gallery-item :is(picture, img, video) {
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .homepage .gallery-item video {
@@ -1580,8 +1532,8 @@ video[data-playback-toggle][role="button"] {
   z-index: 1;
 }
 
-:is(.homepage .gallery-item video, .gallery-viewer video, video[data-playback-toggle], video[data-autoplay-video])::-webkit-media-controls-start-playback-button,
-:is(.homepage .gallery-item video, .gallery-viewer video, video[data-playback-toggle], video[data-autoplay-video])::-webkit-media-controls-overlay-play-button {
+:is(.homepage .gallery-item video, video[data-playback-toggle], video[data-autoplay-video])::-webkit-media-controls-start-playback-button,
+:is(.homepage .gallery-item video, video[data-playback-toggle], video[data-autoplay-video])::-webkit-media-controls-overlay-play-button {
   display: none !important;
   -webkit-appearance: none;
 }
@@ -1621,81 +1573,9 @@ video[data-playback-toggle][role="button"] {
   cursor: pointer;
 }
 
-.homepage :is(.gallery-item, .home-intro-visual) video[role="button"]:focus-visible {
-  outline: 2px solid #ff3366;
+.homepage .home-intro-visual video[role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: -2px;
-}
-
-/* Gallery artwork expands without replacing its inline video player. */
-.gallery-open {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: inherit;
-  background: transparent;
-  cursor: zoom-in;
-}
-
-.gallery-open:focus-visible,
-.gallery-close:focus-visible {
-  outline: 2px solid #ff3366;
-  outline-offset: -3px;
-}
-
-html:has(.gallery-viewer[open]) {
-  overflow: hidden;
-}
-
-.gallery-viewer {
-  box-sizing: border-box;
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: #000;
-  color: #fff;
-}
-
-.gallery-viewer::backdrop {
-  background: #000;
-}
-
-.gallery-viewer-stage,
-.gallery-viewer-stage .video-preview-surface,
-.gallery-viewer-stage :is(img, video) {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.gallery-viewer-stage :is(img, video) {
-  object-fit: contain;
-}
-
-.gallery-close {
-  position: absolute;
-  z-index: 2;
-  top: max(0.5rem, env(safe-area-inset-top));
-  right: max(0.5rem, env(safe-area-inset-right));
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 1rem;
-  border: 1px solid #777;
-  border-radius: 2rem;
-  background: #111;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
 }
 
 /* Lazy-loaded media fade-in */
@@ -1800,8 +1680,7 @@ html.js body.homepage .lazy-fade.is-loaded {
 
   .about-section {
     min-height: auto;
-    padding-top: 5rem;
-    padding-bottom: 5rem;
+    padding: 5rem 1rem;
   }
 
   .contact-links {
@@ -1816,9 +1695,8 @@ html.js body.homepage .lazy-fade.is-loaded {
     margin-top: -0.1rem;
   }
 
-  .contact-card {
-    align-items: center;
-    text-align: center;
+  #contact-email {
+    font-size: clamp(0.875rem, 4.1vw, 1rem);
   }
 
   .about-services {
@@ -1890,6 +1768,12 @@ html.js body.homepage .lazy-fade.is-loaded {
 }
 
 @media (max-width: 375px) {
+  .about-shell,
+  .about-section,
+  .contact-card {
+    padding-inline: 0.75rem;
+  }
+
   nav {
     gap: 0;
     padding-inline: 0.25rem;

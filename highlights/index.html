@@ -29,7 +29,36 @@
     "description": "AI visuals and live performance work by lostless."
   }
   </script>
-  <link rel="stylesheet" href="/css/styles.css?v=20261126-motion-preview" />
+  <script>
+    (() => {
+      if (!('IntersectionObserver' in window) || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+      // Capture even cached players that finish before the page is parsed.
+      const ready = event => {
+        if (event.target.tagName === 'IFRAME') event.target.classList.add('player-ready');
+      };
+      document.addEventListener('load', ready, true);
+      document.addEventListener('error', ready, true);
+
+      const cards = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          cards.unobserve(target);
+          target.classList.add('in-view');
+          const player = target.querySelector('iframe:not(.player-ready)');
+          // A blocked embed may never send a load event.
+          if (player) setTimeout(() => player.classList.add('player-ready'), 6000);
+        }
+      }, { rootMargin: '0px 0px 60px' });
+
+      // Start as soon as parsing ends, before deferred analytics can delay it.
+      document.addEventListener('readystatechange', () => {
+        document.querySelectorAll('.highlight-card').forEach(card => cards.observe(card));
+      }, { once: true });
+      document.documentElement.classList.add('fade-highlights');
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/styles.css?v=20261212-refine" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
@@ -62,7 +91,7 @@
       <p>AI visuals and live performance.</p>
     </section>
 
-    <section class="highlights-grid page-arrival" aria-label="Selected visual work">
+    <section class="highlights-grid" aria-label="Selected visual work">
       <article class="highlight-card highlight-card-featured" id="ai-reel">
         <div class="highlight-card-copy">
           <p class="highlight-card-kicker">ai reel</p>
