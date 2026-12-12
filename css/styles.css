@@ -1357,10 +1357,6 @@ video[data-playback-toggle][role="button"] {
   outline-offset: 4px;
 }
 
-.highlights-grid--credits {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 .home-services,
 .home-showcase,
 .gallery-intro {
