@@ -34,7 +34,7 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/css/styles.css?v=20261211-contact" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261212-refine" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
@@ -76,16 +76,17 @@
 
       <p class="about-proof">Selected work and recognition include Wizard of Oz at Sphere Las Vegas, OFFF Barcelona and finalist recognition at Runway AIFF.</p>
 
-      <div class="about-contact-block">
-        <p class="about-contact-label">contact</p>
-        <div class="about-email-row">
-          <input id="contact-email" type="text" value="lostless.visuals@gmail.com" aria-label="Email address" size="26" readonly>
-          <button type="button" id="copy-email" hidden>Copy email</button>
-          <span id="email-copy-status" role="status"></span>
+      <div class="contact-links about-contact-links" role="group" aria-label="Contact">
+        <div class="contact-card email-card">
+          <span class="contact-card-label" id="email-copy-status" role="status">Email</span>
+          <span class="contact-card-value" id="contact-email">lostless.visuals@gmail.com</span>
+          <button type="button" id="copy-email" aria-label="Copy email address" title="Copy email address" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="8" y="8" width="13" height="13" rx="2"/>
+              <path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>
+            </svg>
+          </button>
         </div>
-      </div>
-
-      <div class="contact-links about-contact-links" aria-label="about links">
         <a href="https://www.instagram.com/lostless.visuals" target="_blank" rel="noopener noreferrer" class="contact-card" onclick="plausible('Instagram Click')">
           <span class="contact-card-label">instagram</span>
           <span class="contact-card-value">@lostless.visuals</span>
@@ -107,15 +108,19 @@
     const copyButton = document.getElementById('copy-email');
     const copyStatus = document.getElementById('email-copy-status');
 
+    let resetStatus;
+
     copyButton.addEventListener('click', async () => {
+      clearTimeout(resetStatus);
       try {
-        await navigator.clipboard.writeText(email.value);
-        copyStatus.textContent = 'Email copied.';
+        await navigator.clipboard.writeText(email.textContent);
+        copyStatus.textContent = 'Email copied';
       } catch {
-        email.focus();
-        email.select();
-        copyStatus.textContent = 'Email selected. Use your device’s Copy command.';
+        // Keep the address selectable even if clipboard access is unavailable.
+        window.getSelection().selectAllChildren(email);
+        copyStatus.textContent = 'Email selected';
       }
+      resetStatus = setTimeout(() => { copyStatus.textContent = 'Email'; }, 2400);
     });
     copyButton.hidden = false;
   </script>
