@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="720">
   <meta property="og:image:alt" content="Blue and gold ribbons curling across a dark background in False Gravity">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/css/styles.css?v=20261126-motion-preview" />
+  <link rel="stylesheet" href="/css/styles.css?v=20261212-performance" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
@@ -44,28 +44,35 @@
   </header>
 
   <main class="centered-section pipeline-page-shell overhead-page-shell">
-    <div class="pipeline-intro-card page-arrival">
+    <div class="overhead-intro page-arrival">
       <h1 class="overhead-heading" aria-label="Overhead"><span class="overhead-canopy"><img src="/assets/overhead/overhead-mark.png" alt="" width="256" height="256"></span><span aria-hidden="true">O V E R H E A D</span></h1>
-      <p class="overhead-tagline">A harness for agents<br>to build live visuals.</p>
-      <p class="pipeline-subhead">Overhead is a visual instrument. I use it to perform live, with effects and processes that can run on their own, respond to music or follow my cues.</p>
+      <p class="overhead-tagline">A harness for agents to build live visuals.</p>
     </div>
 
-    <section class="overhead-step page-arrival" id="performance" aria-labelledby="overhead-performance">
-      <div>
-        <h2 id="overhead-performance">Performance demo</h2>
-        <p>I perform four visuals to one track and cue each change live. At the start, the kick makes a grid of numbers pulse and the snare cuts across it. In the last blend, blue and gold ribbons curl through the outgoing image while both visuals keep moving.</p>
-      </div>
+    <section class="overhead-performance page-arrival" id="performance" aria-label="Performance demo">
       <figure class="pipeline-figure">
-        <video controls playsinline preload="none" poster="/assets/overhead/set-performance.jpg?v=live-blends" width="1920" height="1080" aria-label="Cueing and blending visuals in Overhead" aria-describedby="performance-caption">
-          <source src="/assets/overhead/set-performance.mp4?v=live-blends" type="video/mp4" />
-          <a href="/assets/overhead/set-performance.mp4?v=live-blends">Open the Overhead performance video</a>
-        </video>
-        <figcaption class="pipeline-figcaption" id="performance-caption">Music by Ternion Sound, <cite>Artifice (Buunshin Remix)</cite>.</figcaption>
+        <div class="performance-player" id="overhead-performance">
+          <video id="performance-video" controls playsinline preload="none" poster="/assets/overhead/set-performance.jpg?v=live-blends" width="1920" height="1080" aria-label="Cueing and blending visuals in Overhead" aria-describedby="performance-caption">
+            <source src="/assets/overhead/set-performance.mp4?v=live-blends" type="video/mp4" />
+            <a href="/assets/overhead/set-performance.mp4?v=live-blends">Open the Overhead performance video</a>
+          </video>
+          <button id="watch-performance" type="button" aria-controls="performance-video" hidden>
+            <span>Watch performance <small>· Sound on</small></span>
+          </button>
+        </div>
+        <figcaption class="pipeline-figcaption" id="performance-caption">
+          Music by Ternion Sound, <cite>Artifice (Buunshin Remix)</cite>.
+          <span id="performance-fallback" hidden><a class="highlight-card-link" href="/assets/overhead/set-performance.mp4?v=live-blends">Open video directly</a></span>
+        </figcaption>
       </figure>
+      <p>I perform four visuals to one track and cue each change live. At the start, the kick makes a grid of numbers pulse and the snare cuts across it. In the last blend, blue and gold ribbons curl through the outgoing image while both visuals keep moving.</p>
     </section>
 
     <section class="overhead-capabilities overhead-details" id="capabilities" aria-labelledby="overhead-internals">
-      <h2 id="overhead-internals">Inside Overhead</h2>
+      <div class="overhead-description">
+        <h2 id="overhead-internals">Inside Overhead</h2>
+        <p class="pipeline-subhead">Overhead is a visual instrument. I use it to perform live, with effects and processes that can run on their own, respond to music or follow my cues.</p>
+      </div>
       <figure class="pipeline-figure overhead-portrait" id="cinder-fold">
         <video controls playsinline preload="none" poster="/assets/overhead/cinder-fold-club.jpg" width="540" height="960" aria-label="Cinder Fold">
           <source src="/assets/overhead/cinder-fold-club.mp4" type="video/mp4">
@@ -144,5 +151,35 @@
 
   </main>
 
+  <script>
+    (() => {
+      const video = document.getElementById('performance-video');
+      const watch = document.getElementById('watch-performance');
+      const fallback = document.getElementById('performance-fallback');
+
+      // Use the poster as the first play target, then hand off to native controls.
+      const showControls = () => {
+        video.controls = true;
+        watch.hidden = true;
+      };
+      const offerDirectLink = () => {
+        showControls();
+        fallback.hidden = false;
+      };
+      if (video.error) return offerDirectLink();
+      if (!video.paused || video.currentTime) return;
+
+      video.addEventListener('error', offerDirectLink, { once: true });
+      watch.addEventListener('click', () => {
+        showControls();
+        video.focus({ preventScroll: true });
+        video.play().catch(error => {
+          if (error.name !== 'AbortError') offerDirectLink();
+        });
+      }, { once: true });
+      video.controls = false;
+      watch.hidden = false;
+    })();
+  </script>
 </body>
 </html>

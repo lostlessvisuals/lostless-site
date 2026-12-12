@@ -42,7 +42,6 @@
     color: #f2f2f2;
    }
 
-   .site-logo,
    .gallery-item,
    .gallery-item picture {
     line-height: 0;
@@ -53,14 +52,12 @@
     opacity: 0;
    }
 
-   .site-logo img,
    .home-intro-mark img,
    .gallery-item img,
    .gallery-item video {
     display: block;
    }
 
-   .site-logo img,
    .gallery-item img {
     color: transparent;
    }
@@ -81,7 +78,7 @@
     }
    }
   </style>
-  <link href="/css/styles.css?v=20261211-gallery" rel="stylesheet">
+  <link href="/css/styles.css?v=20261212-performance" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
   <link rel="shortcut icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
@@ -95,9 +92,6 @@
  <body class="homepage">
   <header>
    <nav>
-   <a class="site-logo" href="/">
-     <img alt="lostless logo" src="/assets/meta/logo.png">
-    </a>
     <ul>
      <li>
       <a class="active" href="/" aria-current="page">
@@ -991,6 +985,22 @@
    </form>
    <div class="gallery-viewer-stage"></div>
   </dialog>
+  <script>
+   (() => {
+    const header = document.querySelector('header');
+    let anchor = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+     // Ignore small direction changes and rubber-banding at either end.
+     const bottom = document.documentElement.scrollHeight - window.innerHeight;
+     const y = Math.max(0, Math.min(window.scrollY, bottom));
+     const nearTop = y <= header.offsetHeight;
+     if (!nearTop && Math.abs(y - anchor) < 12) return;
+     header.classList.toggle('nav-hidden', !nearTop && y > anchor);
+     anchor = y;
+    }, { passive: true });
+   })();
+  </script>
   <script defer src="/assets/js/homepage-media.js?v=20261211-gallery"></script>
  </body>
 </html>
